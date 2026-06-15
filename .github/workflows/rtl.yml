@@ -24,7 +24,9 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
     - uses: actions/checkout@v4
-    - run: make
+    - name: Execute notebook
+      run: |
+        jupyter nbconvert --to notebook --execute my_notebook.ipynb --output executed.ipynb
     - uses: actions/upload-artifact@v4
       with:
         name: Specification
