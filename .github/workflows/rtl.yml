@@ -27,7 +27,7 @@ jobs:
 
       - name: Execute notebook
         run: |
-          jupyter nbconvert --to notebook --execute Traces/traces.ipynb --output executed.ipynb
+          jupyter nbconvert --to notebook --execute traces.ipynb --output executed.ipynb
 
       - uses: actions/upload-artifact@v4
         with:
