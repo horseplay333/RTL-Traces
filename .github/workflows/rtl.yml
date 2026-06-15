@@ -22,7 +22,7 @@ jobs:
 
       - name: Show repo structure (debug)
         run: |
-          echo "=== Repo structure ==="
+          echo "Repo structure"
           ls -R
 
       - name: Upgrade pip
@@ -37,7 +37,7 @@ jobs:
         run: |
           python -m ipykernel install --user
 
-      - name: Execute notebook (FULL DEBUG MODE)
+      - name: Execute notebook
         run: |
           set -e
           jupyter nbconvert \
@@ -53,7 +53,7 @@ jobs:
           name: executed-notebook
           path: executed.ipynb
 
-      - name: Upload debug log (IMPORTANT)
+      - name: Upload debug log
         uses: actions/upload-artifact@v4
         with:
           name: notebook-debug-log
