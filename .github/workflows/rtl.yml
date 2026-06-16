@@ -38,14 +38,17 @@ jobs:
           python -m ipykernel install --user
 
       - name: Execute notebook
+        shell: bash
         run: |
-          set -e
+          set -eo pipefail
+
           jupyter nbconvert \
             --to notebook \
             --execute traces.ipynb \
             --output executed.ipynb \
             --ExecutePreprocessor.timeout=600 \
             --debug 2>&1 | tee notebook_log.txt
+
 
       - name: Upload debug log
         uses: actions/upload-artifact@v4
